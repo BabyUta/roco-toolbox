@@ -69,7 +69,7 @@ android/
 
 > **`assets/web/` is not tracked** (see `.gitignore`): it is a copy of the PC release
 > package `web-dist/` (~2.8 MB). How to generate it: see
-> [§6 After changing web code](#6-after-changing-web-code).
+> [§6 更改网页代码后](#6-after-changing-web-code)。 [§6 After changing web code](#6-after-changing-web-code).
 
 ### Interaction: everything happens in the web page
 
@@ -302,12 +302,6 @@ wholesale and downloads nothing, only writing the reason into `lastResult`, whil
 old APK's UI has **nowhere to read it** → from the user's side it is "the app looks
 exactly the same, nothing is announced". Worse: once the update is blocked by your own
 gate, there is **no channel left** to deliver the notice.
-
-> 📌 This actually happened (2026-09-29): both constants were bumped to 2 and every old
-> APK was silently frozen, unable to receive even data / style / UI fixes. The user's
-> words: **"Android hot update seems broken"**. `minNativeVersion` is now pinned to 1
-> (only raise it if "the page goes white on old native", and then you must ship a new
-> APK at the same time).
 
 "Please update the app" is therefore said by the **web page**:
 `web/js/native-update-notice.js` reads `RocoNative.getHotStatus()`'s `nativeApi`,
