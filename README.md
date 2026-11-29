@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**把洛克王国的抓包数据，变成你能读懂的图鉴**
+**Turn Roco Kingdom packet captures into a compendium you can actually read**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](#)
@@ -10,289 +10,353 @@
 [![Node](https://img.shields.io/badge/node-18%2B-green.svg)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
+**English** · [简体中文](./README.zh-CN.md)
+
 </div>
 
 ---
 
-## ⚠️ 免责声明与数据来源（请先读这一节）
+## ⚠️ Disclaimer & Data Provenance (read this first)
 
-这个项目**仅供学习、技术研究与个人数据备份使用**。在使用前请理解：
+This project is **for learning, technical research and personal data backup only**.
+Please understand the following before using it:
 
-1. **本项目不提供任何作弊功能。** 它只做三件事：抓包、解密、把数据渲染成可读界面。
-   它不修改游戏文件、不注入进程、不代你操作游戏。
-2. **使用第三方工具抓取游戏流量，可能违反游戏的服务条款。**
-   运营方可能因此采取账号措施——我们在开发过程中就收到过临时封禁通知。
-   **是否使用、如何使用，由你自己决定并自负后果。**
-3. **数据来源于对游戏客户端的分析。** 仓库里的图鉴、技能、身高体重、课题等数据表，
-   是通过**解析游戏客户端配置表**并整理生成的（生成脚本见 `tools/audit/`），
-   随仓库分发，**不包含任何受版权保护的原始资源**。
-4. **图片全部走官方 CDN。** 仓库不打包游戏图片，避免侵犯著作权；
-   少量无官方 CDN 的图标由脚本按需补齐。
-5. 本项目与游戏开发商**无任何关联**，也不是官方工具。
+1. **This project provides no cheating functionality.** It does exactly three things:
+   capture packets, decrypt them, and render the data into a readable UI.
+   It does not modify game files, inject into processes, or play the game for you.
+2. **Using third-party tools to capture game traffic may violate the game's Terms of
+   Service.** The operator may take action against your account — during development we
+   actually received a temporary ban notice. **Whether and how you use it is entirely
+   your own decision, and the consequences are yours.**
+3. **Data comes from analysis of the game client.** The compendium, skill, height/weight
+   and quest tables in this repository were compiled by **parsing the game client's
+   configuration tables** (generator scripts in `tools/audit/`). They are shipped here,
+   and **contain no copyrighted original assets**.
+4. **All images are served from the official CDN.** No game artwork is bundled in this
+   repo, to avoid copyright infringement; a few icons with no official CDN are filled
+   in on demand by scripts.
+5. This project is **not affiliated with** the game developer and is not an official tool.
 
-如果你代表游戏厂商并认为本仓库存在问题，请通过
-[SECURITY.md](./SECURITY.md) 里的方式联系，我们会积极配合处理。
+If you represent the game publisher and believe this repository is problematic,
+please reach out via the channel described in [SECURITY.md](./SECURITY.md) —
+we will cooperate fully.
 
 ---
 
-## ✨ 功能
+## ✨ Features
 
-### 抓包与解密
+### Capture & decryption
 
-- **三种抓包引擎，自动择优**：系统 Raw Socket（零驱动零安装）→ Npcap（已装就用，质量最好）
-  → WinDivert（兜底）。引擎选择逻辑见[下面](#-抓包引擎为什么这么选)。
-- **完整协议栈自研**：TCP 重组 → AES-128-CBC 解密 → protobuf 解析 → 业务聚合，
-  全部在 `web/js/engine.js` 里，跨平台纯 JS。
-- **实时推送**：抓到包后通过 SSE 把字节流推给页面，页面边收边解析。
+- **Three capture engines, auto-selected by quality**: system Raw Socket (zero drivers,
+  zero install) → Npcap (used when already installed, best quality) → WinDivert (last
+  resort). Rationale in [Why these engines](#-why-these-engines).
+- **Full protocol stack built in-house**: TCP reassembly → AES-128-CBC decryption →
+  protobuf parsing → business aggregation, all in `web/js/engine.js`, pure JS and
+  cross-platform.
+- **Live streaming**: captured bytes are pushed to the page over SSE and parsed
+  incrementally as they arrive.
 
-### 数据展示（结果页 7 个页签）
+### Data display (7 tabs on the results page)
 
-| 页签 | 内容 |
+| Tab | Contents |
 |---|---|
-| 精灵盒 | 全部精灵 + 搜索 / 筛选 / 异色 / 炫彩**双独立开关** / 形态标签 |
-| 蛋仓 | 普通蛋 / 巢穴蛋 / **异色蛋**（三判据识别，不靠名字） |
-| 咕噜球 | 球种统计与名字补全 |
-| 果实 | 果实收集情况 |
-| 装扮 | 时装 / 装扮清单 |
-| 课题 | 11 个类别（捕捉 / 天分 / 进化 / 亲密度 / 果实 / 炫彩 / 异色 / 形态 / 首领 / 奖牌 / 技能），468 只精灵 / 2351 条任务 |
-| 草系徽章 | 草系试炼进度，**按精确形态 id 判定**（同名形态不会互相盖掉） |
+| Pet Box | All pets + search / filters / shiny & iridescent **two independent switches** / form labels |
+| Egg Vault | Regular eggs / den eggs / **shiny eggs** (three-criterion detection, not name-based) |
+|咕噜球 | Ball type stats and name completion |
+| Fruits | Fruit collection status |
+| Outfits | Costume / outfit list |
+| Quests | 11 categories (capture / talent / evolution / intimacy / fruit / iridescent / shiny / form / boss / medal / skill), 468 pets / 2351 tasks |
+| Grass Badge | Grass trial progress, **judged by exact form id** (same-name forms no longer overwrite each other) |
 
-### 其他
+### Other
 
-- **身高体重可视化**：大块头 / 小不点自动识别（只看体重，≤2 小不点、≥98 大块头）
-- **导出**：一键导出 JSON，可再次导入
-- **安卓端**：同一套网页跑在 App WebView 里，原生悬浮窗 + 提示音
-- **热更新**：`manifest` 指纹 + HTML 内 `?v=` 双保险，改完即生效
+- **Height & weight visualization**: auto-detects Big Guy / Tiny One (weight only — ≤2 tiny, ≥98 big)
+- **Export**: one-click JSON export, re-importable
+- **Android client**: the same web pages run inside the app's WebView, with native
+  overlay window and notification sound — root-free VPN capture, live parsing while you
+  play. See [`android/`](./android/) (Kotlin source + bilingual docs)
+- **Hot update**: manifest fingerprint + `?v=` in HTML as a double safety net,
+  changes take effect immediately
 
 ---
 
-## 🚀 快速开始
+## 🚀 Quick start
 
-### 方式一：一键启动（推荐）
+### Option 1: one-click launcher (recommended)
 
 ```bat
-右键 start-web.bat  →  以管理员身份运行
+Right-click start-web.bat  →  Run as administrator
 ```
 
-脚本会自动：
+The script automatically:
 
-1. 找到 Python（依次试 `where python`、常见安装路径）
-2. 启动 `cap-bridge`（抓包 API，`127.0.0.1:8765`）
-3. 起一个静态服务器托管 `web/`（`127.0.0.1:8080`）
-4. 打开浏览器到 <http://127.0.0.1:8080/index.html>
+1. Finds Python (tries `where python`, then common install locations)
+2. Starts `cap-bridge` (capture API on `127.0.0.1:8765`)
+3. Serves `web/` as static files (`127.0.0.1:8080`)
+4. Opens your browser at <http://127.0.0.1:8080/index.html>
 
-> **为什么需要管理员权限**：抓包要在内核态收包。
-> 用 Raw Socket 方案时同样需要。
+> **Why administrator rights**: capturing happens in kernel mode.
+> The Raw Socket engine needs them too.
 
-### 方式二：分开起
+### Option 2: run the pieces separately
 
 ```bash
-# 终端 1：抓包服务
+# Terminal 1: capture service
 python cap-bridge/cap-bridge.py
 
-# 终端 2：网页
+# Terminal 2: web UI
 python -m http.server 8080 --directory web
 ```
 
-然后浏览器打开 <http://127.0.0.1:8080/index.html>。
+Then open <http://127.0.0.1:8080/index.html> in your browser.
 
-### 环境要求
+### Requirements
 
-| 依赖 | 版本 | 说明 |
+| Dependency | Version | Notes |
 |---|---|---|
-| Windows | 10 / 11 | 目前只支持 Windows（依赖 Winsock 与驱动模型） |
-| Python | 3.8+ | `cap-bridge` **只用标准库**，零第三方依赖 |
-| Node.js | 18+ | 跑检查脚本 / 生成清单 / 打包上线包 |
-| 浏览器 | Chrome / Edge | 需要支持 SSE 与 Web Crypto |
+| Windows | 10 / 11 | Windows only for now (depends on Winsock and the driver model) |
+| Python | 3.8+ | `cap-bridge` uses **stdlib only**, zero third-party dependencies |
+| Node.js | 18+ | For check scripts / manifest generation / release packaging |
+| Browser | Chrome / Edge | Needs SSE and Web Crypto support |
 
 ---
 
-## 🎮 使用流程
+## 🎮 Usage
 
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│ 1. 选网卡    │ ──▶ │ 2. 开始获取  │ ──▶ │ 3. 进游戏    │ ──▶ │ 4. 停止获取  │
-│  (默认 8195) │     │  然后登游戏  │     │  在大世界等  │     │  自动解析    │
+│ 1. Pick NIC  │ ──▶ │ 2. Start     │ ──▶ │ 3. Log into  │ ──▶ │ 4. Stop      │
+│  (8195 def.) │     │  then log in │     │  the game    │     │  auto-parses │
 └──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
 ```
 
-| 步骤 | 要点 |
+| Step | Key point |
 |---|---|
-| 1 | 挑你正在上网的网卡；端口默认 `8195`，网页会自动选中默认网卡 |
-| 2 | **先点「开始获取」，再登录游戏** —— AES 密钥只在登录握手帧里下发一次，错过就整条会话解不开 |
-| 3 | 进游戏后在大世界等一会，看到「数据收集完成」提示 |
-| 4 | 回网页点「停止获取」，自动解析并跳到结果页 |
+| 1 | Pick the NIC you are actually using; port defaults to `8195`. The page auto-selects the default NIC. |
+| 2 | **Click "start capture" BEFORE logging in** — the AES key is delivered exactly once, in the login handshake frame. Miss it and the whole session stays undecryptable. |
+| 3 | Once in game, wait in the open world until you see the "data collection complete" hint |
+| 4 | Go back to the page, click "stop capture"; it parses automatically and jumps to the results page |
 
-### 抓包引擎为什么这么选
+### Why these engines
 
-| 引擎 | 要不要装驱动 | 会被安全软件拦吗 | 能否实时 | 授权 |
+| Engine | Driver needed | Blocked by AV? | Real-time | License |
 |---|---|---|---|---|
-| **Raw Socket（主）** | **不需要** | **不会**（用系统自带 `tcpip.sys`） | 能 | 无 |
-| Npcap（已装就用） | 需要 | 不会（EV + WHQL 签名） | 能 | 免费版禁再分发、限 5 台 |
-| WinDivert（兜底） | 不用装 | **大概率被拦**（BYOVD 黑名单） | 能 | LGPLv3 |
+| **Raw Socket (primary)** | **No** | **No** (uses built-in `tcpip.sys`) | Yes | none |
+| Npcap (when present) | Yes | No (EV + WHQL signed) | Yes | free edition forbids redistribution, 5-machine limit |
+| WinDivert (fallback) | No install | **Very likely** (BYOVD blacklist) | Yes | LGPLv3 |
 
-- **WinDivert 为什么只是兜底**：`WinDivert64.sys` 是知名 BYOVD 驱动，
-  火绒 / 360 / 电脑管家都把它列在「漏洞驱动拦截」黑名单里，一加载就被拦。
-- **Npcap 为什么不自动装**：`wpcap.dll` 只是用户态外壳，真正收包的是内核态 `npf.sys`，
-  Windows 不允许用户态程序直接加载 `.sys`，**必须安装**。
-  而免费版 Npcap **不支持静默安装**（`/S` 只有 Npcap OEM 才有），
-  且**明确禁止再分发**。所以本项目**不捆绑也不自动安装 Npcap**——
-  机器上有（装了 Wireshark / Nmap）就优先用，没有就用零驱动方案。
+- **Why WinDivert is only a fallback**: `WinDivert64.sys` is a well-known BYOVD driver;
+  Huorong / 360 / Tencent PC Manager all blacklist it under "vulnerable driver
+  blocking", so loading it gets blocked immediately.
+- **Why Npcap is not auto-installed**: `wpcap.dll` is only a user-mode shell; the real
+  packet collection is done by kernel-mode `npf.sys`, and Windows does not allow a
+  user-mode program to load a `.sys` directly — **it must be installed**.
+  The free edition of Npcap also **does not support silent install** (`/S` is OEM-only)
+  and **explicitly forbids redistribution**. So this project **neither bundles nor
+  auto-installs Npcap** — if it is already on the machine (e.g. you have Wireshark /
+  Nmap) it is preferred; otherwise the zero-driver engine is used.
 
 ---
 
-## 📁 目录结构
+## 📁 Repository layout
 
 ```
-roco-toolbox-oss/
-├── start-web.bat            ← 一键启动（需管理员权限）
+roco-toolbox/
+├── start-web.bat            ← one-click launcher (needs administrator)
 ├── README.md / CONTRIBUTING.md / SECURITY.md / LICENSE
 │
-├── web/                     ← 网页端源码（带注释；浏览器打开这里调试）
-│   ├── index.html           ← 抓包主页
-│   ├── result.html          ← 结果查看页（7 个页签）
-│   ├── web-bridge.js        ← 浏览器 ↔ cap-bridge 通信桥
+├── web/                     ← web client source (commented; open this to debug)
+│   ├── index.html           ← capture home page
+│   ├── result.html          ← results viewer (7 tabs)
+│   ├── web-bridge.js        ← browser ↔ cap-bridge bridge
 │   ├── about.html / robots.txt / sitemap.xml
 │   ├── css/
-│   │   ├── style.css        ← 全站样式（含 CSS 变量）
-│   │   └── android-mobile.css ← 仅安卓端（由 android-mobile.js 注入）
-│   ├── js/                  ← 只剩代码，全部被页面加载，无冗余
-│   │   ├── shim.js          ← uni-app → 浏览器适配层
-│   │   ├── engine.js        ← ★ 抓包 / 解密 / protobuf / 聚合（纯 JS，跨平台）
-│   │   ├── data-patch.js    ← 数据补丁层：只用这些数据干活
-│   │   ├── capture-session.js ← 跨页抓包会话状态（localStorage / IndexedDB）
-│   │   ├── index-ui.js      ← 主页 UI
-│   │   ├── result-ui.js     ← 结果页 UI（7 tab + 搜索 + 筛选）
-│   │   ├── grass-trial.js   ← 草系徽章解析
-│   │   ├── app-menu.js      ← 右上角菜单（两页共用）
-│   │   ├── android-bridge.js   ← 安卓原生桥（PC 端自动跳过）
-│   │   ├── android-mobile.js   ← 安卓端样式注入
+│   │   ├── style.css        ← site-wide styles (with CSS variables)
+│   │   └── android-mobile.css ← Android only (injected by android-mobile.js)
+│   ├── js/                  ← code only, all loaded by pages, no dead weight
+│   │   ├── shim.js          ← uni-app → browser adapter layer
+│   │   ├── engine.js        ← ★ capture / decryption / protobuf / aggregation (pure JS, cross-platform)
+│   │   ├── data-patch.js    ← data patch layer: this is what actually feeds the UI
+│   │   ├── capture-session.js ← cross-page capture session state (localStorage / IndexedDB)
+│   │   ├── index-ui.js      ← home page UI
+│   │   ├── result-ui.js     ← results UI (7 tabs + search + filters)
+│   │   ├── grass-trial.js   ← grass badge parsing
+│   │   ├── app-menu.js      ← top-right menu (shared by both pages)
+│   │   ├── android-bridge.js   ← Android native bridge (auto-skipped on PC)
+│   │   ├── android-mobile.js   ← Android style injection
 │   │   └── native-update-notice.js
-│   ├── data/                ← ★ 所有数据都在这里，改数据只动这个目录
-│   │   ├── client-config.js        ← 解包整理出的配置表（技能名 / 身高体重 / 蛋组）
-│   │   ├── encyclopedia-patch.js   ← 图鉴补齐（生成）
-│   │   ├── encyclopedia-fixes.js   ← 图鉴字段人工修正
-│   │   ├── size-weight-patch.js    ← 身高体重（生成）
-│   │   ├── size-fixes.js           ← 身高体重手工补录表
-│   │   ├── topic-tasks.js          ← 课题任务表（生成）
-│   │   ├── topic-skill-tasks.js    ← 技能类课题的技能表
-│   │   ├── topic-meta.js           ← 课题类别 / 说明 / 奖励
-│   │   ├── grass-trial.js          ← 草系试炼数据
+│   ├── data/                ← ★ all data lives here; touch only this dir for data changes
+│   │   ├── client-config.js        ← config tables compiled from client analysis (skill names / height-weight / egg groups)
+│   │   ├── encyclopedia-patch.js   ← compendium backfill (generated)
+│   │   ├── encyclopedia-fixes.js   ← compendium field manual fixes
+│   │   ├── size-weight-patch.js    ← height & weight (generated)
+│   │   ├── size-fixes.js           ← height & weight manual entry table
+│   │   ├── topic-tasks.js          ← quest task table (generated)
+│   │   ├── topic-skill-tasks.js    ← skill list for skill-type quests
+│   │   ├── topic-meta.js           ← quest categories / descriptions / rewards
+│   │   ├── grass-trial.js          ← grass trial data
 │   │   ├── egg-icons.js / yise-sprites.js / gulu-ball-names.js
-│   │   ├── glass-colors.js         ← 炫彩色卡配色
-│   │   └── changelog.js            ← 面向玩家的更新记录（页内弹窗展示）
-│   └── static/              ← 本地图标 / 赞赏码等（图片主体走官方 CDN）
+│   │   ├── glass-colors.js         ← iridescent card palette
+│   │   └── changelog.js            ← player-facing changelog (shown in an in-page popup)
+│   └── static/              ← local icons / tip QR codes (images mostly via official CDN)
 │
-├── cap-bridge/              ← 抓包服务（Python，只用标准库）
-│   ├── cap-bridge.py        ← ★ 源码（工作流与引擎优先级见文件头注释）
-│   ├── cap-bridge.spec      ← PyInstaller 配置（想打 exe 看这个）
-│   ├── runtime_hook_cleanup.py ← 退出时静默清理 _MEI 临时目录
+├── cap-bridge/              ← capture service (Python, stdlib only)
+│   ├── cap-bridge.py        ← ★ source (workflow & engine priority in the file header)
+│   ├── cap-bridge.spec      ← PyInstaller config (see this if you want an exe)
+│   ├── runtime_hook_cleanup.py ← silently cleans the _MEI temp dir on exit
 │   ├── icon-source.png / cap-bridge.ico
-│   └── windivert_lib/       ← ⚠ 不入库：WinDivert 驱动二进制，请自行从官网下载
+│   └── windivert_lib/       ← ⚠ NOT tracked: WinDivert driver binaries, download from the official site
+│
+├── android/                 ← Android client (Kotlin, no root; VPN capture + overlay + hot update)
+│   ├── app/src/main/java/com/roco/capture/   ← 9 Kotlin files (~2.8k lines)
+│   ├── app/src/main/assets/web/              ← ⚠ NOT tracked: copy of web-dist/, generate per android/README.md §6
+│   └── README.md / README.zh-CN.md           ← how it works, build matrix, usage, known limits
 │
 ├── tools/
-│   ├── checks/              ← 40+ 套检查脚本（改完必跑，见下）
-│   └── audit/               ← 数据生成与协议审计脚本
+│   ├── checks/              ← 40+ check scripts (run after changes, see below)
+│   └── audit/               ← data generation & protocol audit scripts
 │
-├── gen-hot-manifest.js      ← 热更新清单生成（可带目录参数）
-├── strip-comments.js        ← 去注释：web/ → web-dist/
-├── verify-hot-site.js       ← 核对线上文件与清单是否一致
-├── 1-生成上线包.bat          ← 【上线前跑】去注释 + 生成两份清单
-├── 1-生成清单.bat            ← 只重算 web/version.json
-└── 2-核对线上.bat            ← 【传完跑】核对线上（默认 --dir web-dist）
+├── gen-hot-manifest.js      ← hot-update manifest generator (accepts a directory argument)
+├── strip-comments.js        ← comment stripping: web/ → web-dist/
+├── verify-hot-site.js       ← verify the live site matches the manifest
+├── 1-生成上线包.bat          ← [before release] strip comments + generate both manifests
+├── 1-生成清单.bat            ← only recompute web/version.json
+└── 2-核对线上.bat            ← [after upload] verify the live site (defaults to --dir web-dist)
 ```
 
-> **不入库的东西**（见 `.gitignore`）：`*.pcap`、玩家存档导出、`_acquire/` 采集目录、
-> `web-dist/` 构建产物、`cap-bridge/build` 与 `dist`、`*.exe` / `*.sys` 驱动二进制、
-> `.idea/`、下划线开头的调试页。
+> **Not tracked** (see `.gitignore`): `*.pcap`, player save exports, the `_acquire/`
+> collection directory, `web-dist/` build output, `cap-bridge/build` and `dist`,
+> `*.exe` / `*.sys` driver binaries, `.idea/`, underscore-prefixed debug pages, and
+> `android/app/src/main/assets/web/` (a generated copy of `web-dist/`).
 
 ---
 
-## 🔌 cap-bridge 本地 API
+## 🔌 cap-bridge local API
 
-`cap-bridge` 无窗口后台运行，只暴露本地 HTTP API（默认 `127.0.0.1:8765`），
-网页通过它装/卸驱动、检查状态、抓包。
+`cap-bridge` runs headless in the background and only exposes a local HTTP API
+(default `127.0.0.1:8765`). The web page uses it to install/uninstall drivers, check
+status, and capture.
 
-| 端点 | 方法 | 作用 |
+| Endpoint | Method | Purpose |
 |---|---|---|
-| `/api/health` | GET | 服务是否启动成功 + 当前可用的抓包引擎 |
-| `/api/devices` | GET | 枚举网卡；每张带 **`default`** 字段（系统当前上网那张，网页据此自动选中） |
-| `/api/driver/status` | GET | 查询 Npcap / WinDivert 驱动安装状态 |
-| `/api/driver/install` | POST | 安装驱动，body `{"type":"npcap"}` 或 `{"type":"windivert"}` |
-| `/api/driver/uninstall` | POST | 卸载驱动，body 同上 |
-| `/api/start` `/api/stop` | POST | 开始 / 停止抓包 |
-| `/api/stream` | GET | **SSE** 推 pcap 字节流给页面 |
+| `/api/health` | GET | Whether the service started + currently available capture engines |
+| `/api/devices` | GET | Enumerate NICs; each carries a **`default`** field (the NIC the system is currently using — the page auto-selects it) |
+| `/api/driver/status` | GET | Query Npcap / WinDivert driver install status |
+| `/api/driver/install` | POST | Install a driver, body `{"type":"npcap"}` or `{"type":"windivert"}` |
+| `/api/driver/uninstall` | POST | Uninstall a driver, same body |
+| `/api/start` `/api/stop` | POST | Start / stop capturing |
+| `/api/stream` | GET | **SSE** stream of pcap bytes to the page |
 
-抓包需要管理员权限；驱动安装 / 卸载同样需要。
+Capture requires administrator rights; so do driver install / uninstall.
 
 ---
 
-## 📊 数据从哪来
+## 📱 Android client
 
-| 数据 | 来源 | 生成脚本 |
+The repo also contains the Android app (`android/`, Kotlin, ~2.8k lines): it reuses
+**the exact same parsing layer** as the PC side (`web/js/engine.js`) and only swaps the
+capture layer:
+
+```
+PC      : cap-bridge.exe (Npcap bypass mirror) ──┐
+                                                 ├─→ engine.js → result.html
+Android : VpnService + user-space forwarding ───┘
+```
+
+What native adds that a browser cannot do: VPN permission, capture start/stop, handing
+pcap bytes to the page, saving result JSON locally, **streaming bytes to the page in
+real time** (parse while you play), and **in-game overlay hints + sound** (the grass
+badge panel is drawn over the game, since a backgrounded WebView cannot post
+notifications).
+
+Two things worth knowing before you build:
+
+- **`android/app/src/main/assets/web/` is not tracked** — it is a copy of the PC release
+  package `web-dist/`. Generate and sync it per
+  [`android/README.md` §6](./android/README.md#6-after-changing-web-code); it must be
+  byte-identical to the live manifest or the app re-downloads the whole bundle on first
+  launch.
+- **Use JBR 21, not the JBR 25 bundled with Android Studio** — the Kotlin DSL compiler
+  shipped with Gradle 8.13+ crashes on JDK 25.
+
+Full details (why forwarding is mandatory, TCP state machine, build matrix, overlay
+permissions, the `minNativeVersion` hard gate) are in
+[`android/README.md`](./android/README.md) (English) and
+[`android/README.zh-CN.md`](./android/README.zh-CN.md) (中文).
+
+---
+
+## 📊 Where the data comes from
+
+| Data | Source | Generator |
 |---|---|---|
-| 技能 id → 名称 | 解析游戏客户端配置表 | `tools/audit/gen-client-config.js` |
-| 图鉴补齐 / 身高体重 | 客户端配置表 + 官方公开数据交叉整理 | `tools/audit/gen-client-config.js`、`tools/audit/gen-grass-trial.js` |
-| 课题任务表 | 客户端配置表整理 | 同目录生成脚本 |
-| 草系试炼 | 抓包事件 + 配置表 | `tools/audit/gen-grass-trial.js` |
+| Skill id → name | Parsing the game client's config tables | `tools/audit/gen-client-config.js` |
+| Compendium backfill / height & weight | Client config tables + cross-referenced public data | `tools/audit/gen-client-config.js`, `tools/audit/gen-grass-trial.js` |
+| Quest task table | Compiled from client config tables | scripts in the same directory |
+| Grass trials | Capture events + config tables | `tools/audit/gen-grass-trial.js` |
 
-几条硬规矩：
+A few hard rules:
 
-1. **加载顺序不能乱**：`engine.js` → `data/*` → `data-patch.js` → UI 脚本。
-2. **标「生成」的文件别手改**，下次生成会覆盖；官方数据查不到的写对应的 `*-fixes.js`。
-3. 生成脚本默认从环境变量 `ROCO_UNPACK` 指向的目录读配置表，
-   **你不需要有解包环境也能用仓库里已有的数据**。
+1. **Do not reorder script loading**: `engine.js` → `data/*` → `data-patch.js` → UI scripts.
+2. **Do not hand-edit files marked "generated"** — the next run overwrites them.
+   Anything the official data cannot supply goes into the matching `*-fixes.js`.
+3. Generator scripts read config tables from the directory pointed at by the
+   `ROCO_UNPACK` environment variable. **You do not need an unpacking environment to
+   use the data already in this repo.**
 
 ---
 
-## 🛠️ 开发
+## 🛠️ Development
 
-### 跑检查
+### Running the checks
 
-仓库有 40+ 套检查脚本，覆盖样式、数据一致性、热更清单、图文回源、
-精灵盒筛选、安卓桥接等。**只有碰了功能性代码才需要跑全量**（约几分钟）：
+The repo ships 40+ check scripts covering styles, data consistency, hot-update
+manifests, image fallback, pet box filtering, the Android bridge, and more.
+**Only run the full suite when you touched functional code** (a few minutes):
 
 ```bash
 bash tools/checks/run-all.sh
 ```
 
-只改文案 / 文字时，跑相关的几套就够：
+For copy / text-only changes, running the relevant ones is enough:
 
-| 改了什么 | 跑这些 |
+| What you changed | Run these |
 |---|---|
-| 数据文件 / HTML | `hotupdate-check.js` + `gen-hot-manifest.js` |
-| 使用步骤文案 | 上面两个 + `guide-step-check.js` |
+| Data files / HTML | `hotupdate-check.js` + `gen-hot-manifest.js` |
+| Usage-step copy | the above two + `guide-step-check.js` |
 | CSS | `copyable-check.js` + `pcscale-check.js` |
-| 上线包 / `.bat` | `strip-check.js` |
-| 精灵盒筛选 / 突变判定 | `mutfilter-check.js` + `mutfilter-e2e.js` + `mutverify.js` |
+| Release package / `.bat` | `strip-check.js` |
+| Pet box filtering / mutation detection | `mutfilter-check.js` + `mutfilter-e2e.js` + `mutverify.js` |
 
-判断标准：**全绿 = 每套「失败 0 项」**。
+Pass criteria: **all green = "0 failures" for every suite**.
 
-部分脚本需要 jsdom：
+Some scripts need jsdom:
 
 ```bash
-export NODE_PATH=<你的 node_modules 路径>
+export NODE_PATH=<your node_modules path>
 ```
 
-### 改完 js / css 要 bump 版本号
+### Bump the version after changing js / css
 
 ```bash
 node tools/checks/bump-v.js
 ```
 
-它会同步 `index.html` / `result.html` 里的 `?v=`，以及安卓端样式版本号。
-不 bump 的话安卓 WebView 会继续用 HTTP 缓存里的旧文件。
+It syncs the `?v=` in `index.html` / `result.html`, plus the Android style version.
+Without it, the Android WebView keeps serving stale files from its HTTP cache.
 
-### 构建上线包
+### Building the release package
 
 ```bash
 1-生成上线包.bat
 ```
 
-做三件事：`web/` 去注释 → 生成 `web-dist/version.json` → 刷新 `web/version.json`。
-**上传的是 `web-dist/`，不是 `web/`**（后者带注释）。传完跑 `2-核对线上.bat` 确认没漏。
+It does three things: strip comments from `web/` → generate `web-dist/version.json` →
+refresh `web/version.json`. **What gets uploaded is `web-dist/`, not `web/`**
+(the latter still has comments). Run `2-核对线上.bat` afterwards to confirm nothing
+was missed.
 
-### 想打 cap-bridge 的 exe
+### Building a cap-bridge exe
 
 ```bash
 pip install pyinstaller
@@ -301,49 +365,58 @@ pyinstaller cap-bridge/cap-bridge.spec
 
 ---
 
-## 🗺️ 路线图
+## 🗺️ Roadmap
 
-已经跑通、但还没并进主线的探索（按数据完整度排）：
+Explorations that already work but are not yet merged into the mainline
+(sorted by data completeness):
 
-- [ ] **这只精灵在哪抓**：抓包里已解出「地图精灵遭遇表」（地图 id + 122 条
-      `{精灵 id, 唯一码, 数量/等级}`），多跑几张图就能攒成地图图鉴
-- [ ] **战报复盘增强**：总结帧里有双方全队终局血量，另有疑似「双方造成伤害」的字段待游戏内对照
-- [ ] **游戏活动日历**：抓包里能读到活动列表（月幕下的决斗 / 观赛竞猜 / 重逢七日签到…）
-- [ ] **实时称号 / 成就**：抓到过「战神」「愚钝并非罪恶」等称号文本，进度字段待定位
+- [ ] **Where to catch this pet**: a "map encounter table" (map id + 122 entries of
+      `{pet id, unique code, count/level}`) has been decoded from captures; running a
+      few more maps will accumulate a map compendium
+- [ ] **Battle report enrichment**: the summary frame carries both teams' final HP, and
+      a suspected "damage dealt by each side" field awaiting in-game verification
+- [ ] **Game event calendar**: the event list (Duel Under the Moon / Spectator Bets /
+      7-Day Reunion Sign-in…) is readable from captures
+- [ ] **Real-time titles / achievements**: title text such as "War God" and
+      "Dullness Is No Sin" has been observed; the progress field is still unlocated
 
-贡献方式见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
-
----
-
-## 🤝 贡献
-
-欢迎 PR。请先读 [CONTRIBUTING.md](./CONTRIBUTING.md)——
-里面写了这个仓库的硬规矩（源码不许压缩、bat 必须纯 ASCII、用户可见文案不说行话、
-抓包样本绝不入库等），照着做能省掉一轮 review。
-
-安全问题请按 [SECURITY.md](./SECURITY.md) 私下报告，不要开公开 issue。
+Contribution guide: [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 
-## 📄 许可证
+## 🤝 Contributing
+
+PRs are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) first — it lists the
+hard rules of this repo (no minified source, `.bat` must be pure ASCII, no jargon in
+user-facing copy, never commit capture samples, and more). Following them saves a
+review round-trip.
+
+Report security issues privately per [SECURITY.md](./SECURITY.md) instead of opening a
+public issue.
+
+---
+
+## 📄 License
 
 [MIT](./LICENSE)
 
-这意味着你可以自由使用、修改、分发、商用，只需保留版权声明与许可证文本。
-**但请自行承担使用风险**（见开头的免责声明）。
+You may freely use, modify, distribute and commercialize it, as long as you keep the
+copyright notice and license text. **You bear the usage risk yourself**
+(see the disclaimer at the top).
 
 ---
 
-## 🙏 致谢
+## 🙏 Acknowledgements
 
-- 参考了社区里其他抓包解析工具的思路
-- 抓包引擎优先复用系统自带能力，Npcap / WinDivert 均为可选第三方组件
-- 感谢每一位提 issue、报 bug、贡献代码的人
+- Inspired by the approach of other community packet-parsing tools
+- Capture engines reuse built-in OS capabilities first; Npcap / WinDivert are optional
+  third-party components
+- Thanks to everyone who files an issue, reports a bug, or contributes code
 
 ---
 
 <div align="center">
 
-**如果这个项目对你有用，点个 Star 就是最好的鼓励。**
+**If this project is useful to you, a Star is the best encouragement.**
 
 </div>

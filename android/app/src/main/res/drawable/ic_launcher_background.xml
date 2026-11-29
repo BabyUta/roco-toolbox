@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自适应图标（adaptive icon）的背景层，被 mipmap-anydpi-v26/ic_launcher.xml 与
+  ic_launcher_round.xml 通过 @drawable/ic_launcher_background 引用。
+
+  原始版本是 Android Studio 生成的默认模板：绿色 #3DDC84 + 一堆参考网格线。
+  这里换成项目主色 #3B82F6，并删掉网格线（网格只是向导的对齐辅助，不该留着）。
+  想换底色只改下面这一行的 fillColor 即可。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="108dp" android:width="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M0,0h108v108h-108z" />
+</vector>

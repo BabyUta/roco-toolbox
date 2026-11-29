@@ -1,187 +1,212 @@
-# 参与贡献 / Contributing
+# Contributing
 
-感谢你愿意花时间让这个项目变好。这份文档会告诉你**在这个仓库里干活要守的规矩**——
-很多条是踩过坑才定下来的，照做能省大家时间。
+[English](./CONTRIBUTING.md) · **[简体中文](./CONTRIBUTING.zh-CN.md)**
+
+Thanks for taking the time to make this project better. This document tells you
+**the rules for working in this repository** — many of them exist because someone
+already stepped on the rake. Following them saves everyone time.
 
 ---
 
-## 一、开始之前
+## 1. Before you start
 
-### 环境要求
+### Requirements
 
-| 工具 | 版本 | 用来干什么 |
+| Tool | Version | Used for |
 |---|---|---|
-| Python | 3.8+ | 跑 `cap-bridge`（抓包服务，只用标准库） |
-| Node.js | 18+ | 跑检查脚本 / 生成热更清单 / 打包上线包 |
-| Git | 任意 | 提交 |
-| Windows | 10 / 11 | 抓包依赖 Winsock 原始套接字与驱动，**目前只支持 Windows** |
+| Python | 3.8+ | Running `cap-bridge` (capture service, stdlib only) |
+| Node.js | 18+ | Check scripts / hot-update manifest / release packaging |
+| Git | any | Committing |
+| Windows | 10 / 11 | Capture depends on Winsock raw sockets and drivers, **Windows only for now** |
+| JDK | JBR 21 | Only if you build the Android app (see [`android/`](./android/)) |
 
 ```bash
-# 克隆
-git clone <你 fork 后的仓库地址>
-cd roco-toolbox-oss
+# Clone
+git clone <your fork's URL>
+cd roco-toolbox
 
-# 一键起服务（需要管理员权限，抓包要用）
+# One-click start (needs administrator rights; capture requires them)
 start-web.bat
 ```
 
-起来之后：
+Once it is up:
 
-- 网页：<http://127.0.0.1:8080/index.html>
-- 抓包 API：<http://127.0.0.1:8765>
+- Web UI: <http://127.0.0.1:8080/index.html>
+- Capture API: <http://127.0.0.1:8765>
 
-### 没有抓包环境也想改代码？
+### Want to change code without a capture environment?
 
-`web/` 是纯静态的，直接用任意静态服务器打开就能改 UI
-（没有 cap-bridge 时「开始获取」会失败，但页面渲染、数据展示都能看）。
+`web/` is purely static — serve it with any static file server and edit the UI freely
+(without cap-bridge the "start capture" button fails, but page rendering and data
+display all work).
 
 ---
 
-## 二、这个仓库的硬规矩
+## 2. Hard rules of this repo
 
-### 1. 源码必须可读
+### 1. Source must stay readable
 
-- **JS 不允许压缩 / 混淆**。提交前会是人能读懂的样子。
-- 注释只写两件事：**这个文件是干什么的**、**新增数据要怎么加**。
-  不要写「改了什么的流水账」，那属于 commit message。
-- 数据与代码分离：**所有数据都在 `web/data/`**，一个分类一个文件；
-  改数据不要碰 `web/js/engine.js`。
+- **No minified or obfuscated JS.** What you submit must be something a human can read.
+- Comments cover exactly two things: **what this file does** and **how to add new data**.
+  Do not write a changelog of edits — that belongs in the commit message.
+- Data and code are separated: **all data lives in `web/data/`**, one category per file.
+  Data changes should not touch `web/js/engine.js`.
 
-### 2. Windows 批处理文件必须纯 ASCII
+### 2. Windows batch files must be pure ASCII
 
-`.bat` 的内容**只能是 ASCII**。cmd.exe 按系统 ANSI 代码页（cp936）读它，
-UTF-8 的中文注释会乱码，并且**把后面几行命令一起带偏**。
-路径含中文没关系（走 Unicode API），但**文件内容**不要放中文。
+`.bat` **content must be ASCII only**. cmd.exe reads `.bat` using the system ANSI code
+page (cp936); UTF-8 Chinese comments garble and **drag the following commands off
+course**. Chinese characters in *paths* are fine (they go through the Unicode API), but
+do not put Chinese in the file *content*.
 
-行尾用 **CRLF**。
+Use **CRLF** line endings.
 
-### 3. 给用户看的话，不说行话
+### 3. User-facing copy avoids jargon
 
-用户可见的文案（界面文字、更新记录、提示）**不要出现**：
+User-visible text (UI strings, changelog, hints) must **not** contain:
 
-- 脚本名 / 文件名 / 字段名 / 协议号
-- 「重构」「兼容层」「指纹」「校验和」这类实现细节
-- 面向维护者的说明
+- Script names / file names / field names / protocol numbers
+- Implementation details like "refactor", "compat layer", "fingerprint", "checksum"
+- Maintainer-oriented explanations
 
-要写**玩家能感知的东西**，说人话，可以俏皮，但别 AI 味。
+Write **what a player can perceive**, in plain language, playful is fine, but keep the
+AI flavor out.
 
-### 4. 临时文件不要放进 `web/`
+### 4. Do not put temporary files in `web/`
 
-`web/` 里的文件会被扫进上线包。调试产物、样本数据、中间文件，
-请放仓库根目录或 `/tmp`，或者加到 `.gitignore`。
+Everything in `web/` gets scanned into the release package. Debug artifacts, sample
+data and intermediate files go in the repo root or `/tmp`, or into `.gitignore`.
 
-### 5. 改了 `js` / `css` 必须 bump 版本号
+### 5. Bump the version after changing js / css
 
-`web/index.html` 与 `web/result.html` 里引用资源带 `?v=`，
-改完任意 js/css 要同步 bump，否则安卓 WebView 会继续用 HTTP 缓存里的旧文件。
+Resources referenced in `web/index.html` and `web/result.html` carry `?v=`; after
+changing any js/css, bump it, or the Android WebView keeps serving stale files from its
+HTTP cache.
 
 ```bash
 node tools/checks/bump-v.js
 ```
 
-### 6. 抓包样本与真实数据绝不入库
+### 6. Changing the Android native interface: bump three constants together
 
-`*.pcap`、玩家存档导出、`_acquire/` 采集目录都**不要提交**。
-`.gitignore` 已经挡了，别手动 `git add -f`。
+`HotUpdater.NATIVE_API_VERSION`, the same-named constant in the PC `gen-hot-manifest.js`,
+and `NEED_NATIVE_API` in `web/js/native-update-notice.js` — all three must agree
+(`tools/checks/nativeapi-check.js` catches mismatches). See
+[`android/README.md` §7](./android/README.md#7-changing-the-native-interface).
+
+⚠⚠ In particular **do not raise `minNativeVersion` while you are at it**: it is a hard
+gate. Raise it and every old APK gets frozen wholesale, with no channel left to deliver
+the notice (this actually happened — see the note in the Android README).
+
+### 7. Never commit capture samples or real user data
+
+`*.pcap`, player save exports and the `_acquire/` collection directory must **not** be
+committed. `.gitignore` already blocks them; do not force them in with `git add -f`.
 
 ---
 
-## 三、提交前要跑什么检查
+## 3. What to run before committing
 
-仓库里有 40+ 套检查脚本（`tools/checks/`），全量跑一遍约几分钟。
+The repo ships 40+ check scripts (`tools/checks/`); a full run takes a few minutes.
 
-**只有碰了功能性代码才需要跑全量**：
+**Only run the full suite when you touched functional code**:
 
 ```bash
 bash tools/checks/run-all.sh
 ```
 
-**只改文案 / 文字、没碰功能代码** → 跑相关的几套就够，别全量：
+**Copy / text-only changes, no functional code touched** → run the relevant ones, not
+the full suite:
 
-| 你改了什么 | 跑这些 |
+| What you changed | Run these |
 |---|---|
-| 数据文件 / HTML | `node tools/checks/hotupdate-check.js` + `node gen-hot-manifest.js` |
-| 使用步骤文案 | 上面两个 + `node tools/checks/guide-step-check.js` |
+| Data files / HTML | `node tools/checks/hotupdate-check.js` + `node gen-hot-manifest.js` |
+| Usage-step copy | the above two + `node tools/checks/guide-step-check.js` |
 | CSS | `copyable-check.js` + `pcscale-check.js` |
-| 上线包 / `.bat` | `strip-check.js` |
-| 精灵盒筛选 / 突变判定 | `mutfilter-check.js` + `mutfilter-e2e.js` + `mutverify.js` |
+| Release package / `.bat` | `strip-check.js` |
+| Pet box filtering / mutation detection | `mutfilter-check.js` + `mutfilter-e2e.js` + `mutverify.js` |
+| Android bridge / native API version | `androidbridge-check.js` + `nativeapi-check.js` |
 
-> 部分脚本需要 `NODE_PATH` 指向带 `jsdom` 的目录：
+> Some scripts need `NODE_PATH` pointing at a directory containing `jsdom`:
 > ```bash
-> export NODE_PATH=<你的 node_modules 路径>
+> export NODE_PATH=<your node_modules path>
 > ```
 
-判断标准：**全绿 = 每套「失败 0 项」**。
+Pass criteria: **all green = "0 failures" for every suite**.
 
 ---
 
-## 四、提交规范
+## 4. Commit convention
 
-用 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)：
+Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
-<类型>(<范围>): <一句话说明>
+<type>(<scope>): <one-line summary>
 ```
 
-| 类型 | 用途 |
+| Type | Purpose |
 |---|---|
-| `feat` | 新功能 |
-| `fix` | 修 bug |
-| `docs` | 只改文档 |
-| `refactor` | 重构（行为不变） |
-| `perf` | 性能 |
-| `test` | 测试 |
-| `chore` | 构建 / 杂项 |
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `refactor` | Refactor (behavior unchanged) |
+| `perf` | Performance |
+| `test` | Tests |
+| `chore` | Build / chores |
 
-范围用目录或模块名，例如 `web`、`cap-bridge`、`audit`、`checks`。
+Scope is a directory or module name, e.g. `web`, `cap-bridge`, `android`, `audit`, `checks`.
 
-**好例子**
+**Good examples**
 
 ```
-fix(web): 草系徽章同名形态互相盖掉 —— 改走事件 → param1 → 精确形态 id
-feat(cap-bridge): Npcap 不可用时自动回退 WinDivert
-docs: 更新记录改成面向玩家的说法
+fix(web): grass badge same-name forms overwrote each other — go through event → param1 → exact form id
+feat(cap-bridge): fall back to WinDivert when Npcap is unavailable
+fix(android): live feed stopped pushing after page switch
+docs: changelog reworded for players
 ```
 
-**坏例子**
+**Bad examples**
 
 ```
 update
 fix bug
-改了index
+changed index
 ```
 
-Commit message 是写给**三年后翻历史的自己**看的，写清楚「为什么」比「做了什么」更重要。
+A commit message is written for **yourself three years from now**; explaining "why"
+matters more than "what".
 
 ---
 
-## 五、Pull Request 流程
+## 5. Pull request flow
 
-1. Fork 本仓库，从 `main` 切一个分支：`feat/你的功能` 或 `fix/问题简述`。
-2. 改代码，按上面第三节跑检查。
-3. 提交，PR 标题同样遵循 Conventional Commits。
-4. PR 描述里写清楚：
-   - **改了什么**
-   - **为什么改**（关联 issue 更好）
-   - **怎么验证的**（贴检查输出 / 截图）
-5. 至少一个人 review 通过后合并。
+1. Fork this repo, branch off `main`: `feat/your-feature` or `fix/short-summary`.
+2. Make the change, run the checks from section 3.
+3. Commit; the PR title follows Conventional Commits as well.
+4. In the PR description, spell out:
+   - **what changed**
+   - **why** (linking the issue is even better)
+   - **how you verified it** (paste check output / screenshots)
+5. Merge after at least one approving review.
 
-### 什么样的 PR 会被拒绝
+### What gets a PR rejected
 
-- 夹带了真实抓包、玩家存档、`_acquire/` 内容
-- 压缩 / 混淆 JS
-- 给界面加了面向开发者的文案
-- 没有跑该跑的检查，或者输出一片红
-- 一次 PR 塞进三四个不相关的功能
+- Real captures, player saves or `_acquire/` content smuggled in
+- Minified / obfuscated JS
+- Developer-facing copy added to the UI
+- Skipping the checks that should have run, or output full of red
+- Three or four unrelated features crammed into one PR
 
 ---
 
-## 六、文档也在仓库里
+## 6. Docs live in the repo too
 
-- `README.md` — 项目总览、怎么用
-- `SECURITY.md` — 安全问题怎么报告
-- `tools/audit/README.md` — 审计脚本怎么用
-- `tools/checks/README.md` — 每套检查脚本管什么
-- `cap-bridge/cap-bridge.py` 头部 — 抓包服务的工作流与启动方式
+- `README.md` / `README.zh-CN.md` — project overview, how to use it
+- `android/README.md` / `android/README.zh-CN.md` — Android internals, build, usage
+- `SECURITY.md` / `SECURITY.zh-CN.md` — how to report security issues
+- `tools/audit/README.md` — how the audit scripts work
+- `tools/checks/README.md` — what each check suite covers
+- Header of `cap-bridge/cap-bridge.py` — capture service workflow and startup
 
-改完功能记得同步文档，**文档和代码一起变**才是完整的提交。
+After changing a feature, update the docs in the same change — **a commit that ships
+code and docs together is a complete commit**.

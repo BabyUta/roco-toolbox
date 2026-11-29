@@ -1,0 +1,91 @@
+name: 🐛 报告 Bug
+description: 报告一个可以复现的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 提交前请先读
+
+        ⚠️ **不要把以下内容贴进 issue**：抓包文件（`*.pcap`）、你的账号 uid、
+        任何能定位到你账号的信息、游戏客户端原始文件。
+
+        需要提供抓包样本时，请**用样本数据说明现象**（例如"第几手、哪个精灵、显示什么"），
+        而不是贴原始文件。
+
+        另外请先搜一下已有 issue，避免重复。
+
+        English speakers can use the [`bug_report.yml`](./bug_report.yml) template.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 清楚描述问题现象
+      placeholder: 例：草系徽章页面「差1区」一直显示 0，但游戏里已经打完了
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 一步一步写，让别人能照着做出来
+      placeholder: |
+        1. 选网卡 xxx
+        2. 点「开始获取」
+        3. 进游戏打了一场草系试炼
+        4. 回网页点「停止获取」
+        5. 看到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望的结果
+      description: 你觉得应该怎样
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 出问题的模块
+      multiple: true
+      options:
+        - 抓包 / 连接（选网卡、开始获取）
+        - 解密 / 解析（数据不全、乱码）
+        - 结果页展示（精灵盒 / 蛋仓 / 课题 / 草系徽章等）
+        - cap-bridge 服务（启动失败、驱动）
+        - 安卓端 App
+        - 构建 / 上线 / 热更新
+        - 文档
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: 操作系统 + Python 版本 + 浏览器版本
+      placeholder: "Windows 11 23H2 / Python 3.13.1 / Edge 120"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志（可选）
+      description: |
+        贴 `cap-bridge.log` 或浏览器控制台输出。
+        **贴之前先把账号 uid、邮箱、路径之类的敏感信息删掉。**
+      render: shell
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息（可选）
+      description: 截图、录屏、样本数据结构描述等
+      render: shell

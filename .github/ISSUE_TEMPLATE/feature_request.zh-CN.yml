@@ -1,0 +1,63 @@
+name: 💡 提新功能
+description: 建议一个能力 / 改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提建议前建议先看一眼 [README 的路线图](../README.md#️-roadmap)——
+        有些功能数据已经挖到了，只是还没做。
+
+        English speakers can use the [`feature_request.yml`](./feature_request.yml) template.
+
+        另外：**本项目不提供作弊功能**（自动战斗、修改游戏数据、代操作之类），
+        这类需求不在范围内。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      description: 描述场景，而不是描述方案
+      placeholder: 例：我想知道某只精灵在哪张地图能抓到，现在只能到处跑着试
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 你期望的样子
+      description: 如果有具体想法，描述界面 / 交互 / 输出
+      placeholder: 例：在精灵详情页加一个「出没地图」区块，列出地图名和等级范围
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 属于哪个模块
+      multiple: true
+      options:
+        - 抓包 / 解密
+        - 结果页展示
+        - 新页签 / 新数据类型
+        - cap-bridge 服务
+        - 安卓端 App
+        - 构建 / 上线
+        - 文档 / 翻译
+
+  - type: textarea
+    id: data
+    attributes:
+      label: 数据来源（可选）
+      description: |
+        如果这个功能需要抓包里还没解析的数据，说明你观察到的线索
+        （帧类型、字段、出现时机等）。**不要贴原始抓包文件。**
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自检
+      options:
+        - label: 我搜过已有 issue，没有重复
+          required: true
+        - label: 我理解本项目不提供作弊功能
+          required: true

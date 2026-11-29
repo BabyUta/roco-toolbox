@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      主题：网页 UI 是固定浅色，所以这里必须用 **Light** 而不是 DayNight。
+        · 用 Light 才能把状态栏/导航栏图标固定设成深色（见 MainActivity.applySystemBarInsets）
+        · 用 Light 还能避免 WebView 在系统深色模式下被「算法暗化」自动反色，
+          把网页配色搞得面目全非
+      主色取网页的主色 #3B82F6，视觉上保持一致。
+    -->
+
+    <style name="Theme.RocoCapture" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#3B82F6</item>
+        <item name="colorPrimaryDark">#1E40AF</item>
+        <item name="colorAccent">#3B82F6</item>
+    </style>
+</resources>

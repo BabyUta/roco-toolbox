@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用图标（矢量）：蓝底 + 三条白条 + 右下角黄点，配色跟网页 UI 主色 #3B82F6 一致。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="108dp" android:width="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,34 h48 v10 h-48 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,52 h34 v10 h-34 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,70 h20 v10 h-20 z" />
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M74,62 a10,10 0 1,1 -0.01,0 z" />
+</vector>

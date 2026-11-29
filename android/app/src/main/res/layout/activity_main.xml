@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  纯 WebView 外壳：界面全部在网页里（与 PC 版一致），原生只做浏览器做不到的 4 件事：
+  VPN 授权 / 服务启停 / 提供 /pcap.bin 字节 / <input type=file> 转系统选择器。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:background="#F6F7F9"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <!-- 网页容器：所有 UI 都在它里面 -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

@@ -1,0 +1,41 @@
+# ---------- Gradle / 构建产物 ----------
+.gradle/
+build/
+app/build/
+app/.cxx/
+captures/
+.externalNativeBuild/
+.kotlin/
+
+# ---------- 本机配置（SDK 路径，每台机器不同）----------
+# 全新克隆后执行：echo sdk.dir=D:/sdk > local.properties
+# （或用 Android Studio 打开一次，它会自动生成）
+local.properties
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ---------- 打包产物 ----------
+*.apk
+*.aab
+*.ap_
+# 手动放 release APK 的目录（Android Studio Build > Generate Signed Bundle/APK 的输出）
+app/release/
+
+# ---------- 网页资源里的测试样本（1.2MB，代码没引用，留盘不入库）----------
+app/src/main/assets/web/static/sample.pcap
+
+# ---------- 临时参照物（恢复 res 时备份的旧 APK，可删）----------
+_ref/
+
+# ---------- 系统垃圾 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 网页上线包副本（开源仓库不含，需自行生成）----------
+# 这是 PC 端 web-dist/ 的副本（约 2.8MB）。生成方法见 README「改了网页代码后」。
+# 不入库的原因：与仓库里的 web/ 重复，且容易过期不同步。
+app/src/main/assets/web/

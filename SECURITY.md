@@ -1,50 +1,66 @@
-# 安全政策 / Security Policy
+# Security Policy
 
-## 支持的项目版本
+[English](./SECURITY.md) · **[简体中文](./SECURITY.zh-CN.md)**
 
-| 版本 | 是否支持 |
+## Supported versions
+
+| Version | Supported |
 |---|---|
-| 最新 `web/` 源码 | ✅ |
-| 旧的归档版本（如 `20260908`） | ❌ 不再修补 |
+| Latest `web/` source | ✅ |
+| Old archived releases (e.g. `20260908`) | ❌ no longer patched |
 
-## 这个项目涉及什么风险（请先读懂）
+## What risks this project involves (please read first)
 
-本项目是一个**本地抓包与协议解析工具**。使用它意味着你理解并接受以下几点：
+This project is a **local packet capture and protocol analysis tool**. Using it means
+you understand and accept the following:
 
-1. **抓包需要管理员权限。** 项目中的 `cap-bridge` 要在内核态收包，
-   启动脚本会请求管理员权限。请只从你信任的来源获取代码。
-2. **可能违反游戏服务条款。** 用第三方工具抓取游戏流量，游戏运营方可能
-   视其为违规行为并采取账号措施（我们自己在开发过程中就遇到过临时封禁通知）。
-   **是否使用、如何使用，完全由你自己决定并自负后果。**
-3. **本仓库不含任何游戏原始资源。** 精灵图片走官方 CDN，
-   配置表数据由脚本从公开信息与客户端分析中整理，不随仓库分发受版权保护的素材。
+1. **Capture requires administrator rights.** `cap-bridge` in this project collects
+   packets in kernel mode, and the launcher requests administrator rights. Only obtain
+   the code from sources you trust.
+2. **It may violate the game's Terms of Service.** Capturing game traffic with
+   third-party tools may be treated as a violation by the operator, who may take
+   action against your account (we ourselves hit a temporary ban notice during
+   development). **Whether and how you use it is entirely your own decision, and the
+   consequences are yours.**
+3. **This repo contains no original game assets.** Pet images come from the official
+   CDN; config-table data was compiled from public information and client analysis,
+   and no copyrighted material is distributed with this repo.
 
-## 报告安全问题
+## Reporting a security issue
 
-如果你发现了**代码层面**的安全问题（例如本地 API 没有做来源校验、
-把抓到的数据写到可预测路径、依赖项有已知漏洞等），请**私下报告**，
-不要直接开公开 issue：
+If you find a **code-level** security problem (for example the local API lacking
+origin validation, captured data written to a predictable path, a dependency with a
+known vulnerability), please **report it privately** instead of opening a public issue:
 
-- 方式一：GitHub 的 ** private vulnerability reporting**（Security → Report a vulnerability）
-- 方式二：开一个 issue，标题写 `[SECURITY]`，**不要在正文里贴漏洞细节**，我们会转私聊。
+- Option 1: GitHub **private vulnerability reporting** (Security → Report a vulnerability)
+- Option 2: open an issue titled `[SECURITY]`, **without any exploit details in the
+  body**; we will move it to a private channel.
 
-报告时请尽量包含：
+Please include as much as you can:
 
-- 受影响的文件 / 函数（带行号更好）
-- 复现步骤（本地即可复现的最好）
-- 影响范围（能读到什么、能写到什么）
-- 如果可能，修复建议
+- Affected file / function (line numbers help)
+- Reproduction steps (locally reproducible is best)
+- Impact scope (what can be read, what can be written)
+- A suggested fix, if you have one
 
-我们会在 **7 天内确认收到**，并在修复后于 release note 里致谢（你不想被点名可以说）。
+We will **acknowledge within 7 days** and credit you in the release notes after the fix
+(you can opt out of being named).
 
-## 请不要报告这些
+## Please do not report these
 
-- 「用这个工具被封号了」—— 这是使用风险，不是代码漏洞（见上面第 2 条）。
-- 游戏本身的漏洞 / 服务端问题—— 请走游戏官方的反馈渠道。
-- 只想骂这个项目的存在—— 我们不拦着你 fork 一份改成你想要的样子。
+- "I got banned for using this tool" — that is a usage risk, not a code vulnerability
+  (see point 2 above).
+- Bugs in the game itself / server-side issues — please use the game's official
+  feedback channels.
+- Just wanting to complain that this project exists — nothing stops you from forking
+  it and turning it into whatever you want.
 
-## 依赖与供应链
+## Dependencies & supply chain
 
-- `cap-bridge` 只用 Python 标准库（`ctypes` / `http.server` / `argparse` 等），**零第三方依赖**。
-- 抓包引擎优先用系统自带的 Raw Socket；Npcap / WinDivert 是**可选的第三方驱动**，
-  由用户自行安装，本仓库不分发驱动二进制。
+- `cap-bridge` uses only the Python standard library (`ctypes` / `http.server` /
+  `argparse`, etc.), **zero third-party dependencies**.
+- Capture prefers the built-in Raw Socket engine; Npcap / WinDivert are **optional
+  third-party drivers** installed by the user, and this repo distributes no driver
+  binaries.
+- The Android app depends only on the Android framework and Kotlin stdlib; no
+  third-party SDKs are bundled.
