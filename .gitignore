@@ -1,0 +1,71 @@
+# ---------- cap-bridge 构建产物（用 PyInstaller 重新生成）----------
+cap-bridge/build/
+cap-bridge/dist/
+cap-bridge/cap-bridge.exe
+cap-bridge/__pycache__/
+cap-bridge/*.pyc
+
+# 运行期产物：日志、自解压临时目录、按需下载的 Npcap 安装包
+cap-bridge/cap-bridge.log
+cap-bridge/cap-bridge-mei/
+cap-bridge/npcap-1.81.exe
+
+# ---------- Python ----------
+__pycache__/
+*.pyc
+
+# ---------- 测试样本 ----------
+# 保留 test/洛克王国_全部数据_芋泥啵啵_*.json —— nav-check.js 用它当渲染样本；
+# 青梅Catla 那份 8MB 且没有测试依赖，不入库。
+test/洛克王国_全部数据_青梅Catla_*.json
+
+# ---------- IDE ----------
+# 用 IDE 打开过本工程后会自动生成，属于个人设置，不入库
+.idea/
+
+# ---------- 开发用快照页（用样本数据渲染出来的静态 HTML，随时可重新生成）----------
+# 约定：以下划线开头、放在工程根目录的 *.html 都是这类开发产物，不入库
+_*.html
+
+# ---------- 数据获取工作区（抓包 / 小程序 / 官方公开数据落盘，见 _acquire/README.md）----------
+# 抓到的原始包和中间产物体积大、随时可重跑，不入库；成品表若要用再单独拷进 web/data/
+_acquire/raw/
+_acquire/out/
+
+# ---------- 测试临时夹具（dev 脚本 gen-combined.js 生成，随时可重跑）----------
+combined-old.json
+combined-fixed.json
+
+# ---------- 系统垃圾 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 上线包（strip-comments.js 的产出：web/ 去掉注释后的拷贝）----------
+# 这是**构建产物**，随时可重跑（1-生成上线包.bat）；上传的是它，不是 web/
+/web-dist/
+
+# ---------- 检查脚本的临时产物（快照 / 模拟盘 / 中间构建）----------
+# tools/checks/README.md 里写了「不进库」，但之前一直没真的忽略掉
+/tools/.out/
+/tools/checks/.hot-sim/
+/tools/checks/.run/
+
+# ================= 开源脱敏补充 =================
+# 真实抓包：含账号 uid / AES 加密流量 / 封禁提示，**绝不入账**
+*.pcap
+sample*.pcap
+tools/pcaps/
+# 测试夹具（含抓包与样本存档）
+tools/fixtures/
+# PyInstaller 构建出的抓包工具（约 25MB，可由 cap-bridge/ 重新构建）
+tools/pcap-cap/
+# 第三方驱动二进制（WinDivert .sys/.dll）—— 由用户按需下载，避免分发许可问题
+cap-bridge/windivert_lib/
+tools/pcap-cap/windivert_lib/
+# 采集工作区（约 34MB，与 web/ 严格分离）
+_acquire/
+
+# PyInstaller 运行期自解压临时目录
+cap-bridge/cap-bridge-mei/
+# 本仓库自用的 gitignore 备份
+.gitignore.bak-*

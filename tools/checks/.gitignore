@@ -1,0 +1,7 @@
+# tools/ 下的临时产物
+.out/
+.run/
+.hot-sim/          # hotupdate-check.js 模拟站点用，跑完自删；进程被中断时会残留
+
+# 脚本跑出来的快照 / 中间文件
+*.log

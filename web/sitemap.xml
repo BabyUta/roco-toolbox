@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Re洛克工具箱 · 站点地图
+
+  ⚠ 只列**内容页**：index（工具本体）+ about（功能说明）。
+     result.html 故意不列 —— 它是靠浏览器本地数据现渲染的空壳，用 noindex 排除了。
+
+  ⚠ 加了新页面（比如以后有单独的攻略页）就照下面那样补一条。
+  ⚠ 改完页面记得把对应那条的 lastmod 一起改（搜索引擎靠它判断要不要重抓）。
+     日期用「最后实质改动」那天，不是每次生成都刷成今天。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://roco.lua.hk/</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://roco.lua.hk/about.html</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

@@ -1,0 +1,4 @@
+# tools/audit/.out/ = 临时产物（脚本 --save 写的 JSON / 报告）
+# 内含用户存档派生的数据，不入库。
+*
+!.gitignore

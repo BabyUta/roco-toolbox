@@ -1,0 +1,12 @@
+# Re洛克工具箱 —— 爬虫抓取规则
+# 站点根目录就是本文件所在目录（跟 index.html / about.html 同级）。
+
+User-agent: *
+Allow: /
+
+# ⚠ 故意**不**在这里 Disallow /result.html：
+#   那一页用 <meta name="robots" content="noindex,follow"> 控制收录。
+#   如果这里 Disallow 了，爬虫根本读不到那个 noindex 标签，已经收录的旧快照反而清不掉。
+#   两件事只能选一件 —— 选 meta 那条。
+
+Sitemap: https://roco.lua.hk/sitemap.xml

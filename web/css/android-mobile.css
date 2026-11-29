@@ -1,0 +1,230 @@
+/* ============================================================
+ * android-mobile.css —— 安卓 WebView 手机端适配层
+ *
+ * 只在安卓 App 里加载（由 js/android-mobile.js 在检测到 RocoNative 后注入），
+ * PC 浏览器完全不加载，所以这里的规则可以放心写「手机优先」。
+ *
+ * 基础样式（css/style.css）原本就是 uni-app 的移动端 H5，rem 响应式，本身可用；
+ * 这一层只解决三个「在 Android WebView 里才会犯的毛病」：
+ *   1. WebView 的字体自动放大（font boosting）会把文字撑大、撑乱版式
+ *   2. 手指点按目标太小（tab / chip / 按钮只有 ~28px 高）
+ *   3. 弹窗在窄屏上贴边、内容不能滚动
+ * 另外顺手做平板/横屏的宽度收敛与安全区处理。
+ * ============================================================ */
+
+/* ---------- 1. 关键：关掉 WebView 的字体自动放大 ---------- */
+/* Android WebView 会对「宽内容」里的文字做自动放大，效果是同一段文字大小忽大忽小、
+   版式错乱。这一条是手机端最容易被忽略、也最容易让页面「看起来不对劲」的原因。 */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ---------- 2. 基础：不横向溢出、去掉点击高亮 ---------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;   /* 避免下拉时把整页拖出橡皮筋 */
+}
+
+/* ---------- 3. 版心：手机上留白收紧一点，内容区更宽 ---------- */
+.container {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* 顶部留白交给原生：Android 15 起强制 edge-to-edge，状态栏的 insets 由
+   MainActivity.applySystemBarInsets() 变成根布局的 padding。
+   网页里这个占位块就不需要了，留着反而会再空出一截。 */
+.status-bar-placeholder {
+  display: none;
+}
+
+/* ---------- 4. Tab 栏：7 个 tab 一次性全部展现，不要用户左右滑 ---------- */
+/* 结果页有 7 个 tab。原来写成「一条可横向滑动的栏」，后面的 tab 得滑才看得见 ——
+   而「看不见就等于不存在」，用户根本不会想到去滑。
+   改成 4 列网格自动换行：7 个排成 4 + 3 两行，全部一眼可见；
+   每格仍有约 85px 宽 × 36px 高，手指点得中。 */
+.tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+.tab-item {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.125rem;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-item .tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-item .tab-count {
+  flex: 0 0 auto;
+  font-size: 0.5625rem;
+  margin-left: 0.125rem;
+}
+/* 更窄的机器（≤352px）用 3 列，字号再收一点，仍然不横向滚动 */
+@media (max-width: 22rem) {
+  .tabs-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tab-item {
+    font-size: 0.625rem;
+  }
+  .tab-item .tab-count {
+    font-size: 0.5rem;
+  }
+}
+
+/* ---------- 5. 点按目标：尽量不小于 32~36px ---------- */
+.filter-chip,
+.chip-item,
+.season-chip {
+  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-clear,
+.view-toggle,
+.btn-sm-primary,
+.btn-sm-secondary {
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 5b. 顶部导航栏的「返回 / 清空 / 重载」----------
+   左边「返回」是绝对定位，「清空 / 重载」装在右侧的绝对定位容器 .nav-right 里（top:50% 垂直居中）。
+   按钮高度必须明显小于导航栏高度，否则上下贴边、看起来就像「框太大 / 超出 UI」。
+   手机上导航栏本身加高到约 50px，按钮做成 38px —— 既是够大的触控目标，
+   上下又各留约 6px 余量。（PC 基础样式里按钮是 28px / 栏高约 44px。）
+   ⚠ 两个按钮挤在一起，触控目标要够宽：横向 padding 给到 0.75rem。 */
+.nav-bar {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+.btn-back,
+.btn-op {
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  justify-content: center;
+}
+.nav-right {
+  gap: 0.5rem;
+}
+.btn-back .back-arrow,
+.btn-op .op-arrow {
+  font-size: 1.125rem;
+}
+.btn-back .back-text,
+.btn-op .op-text {
+  font-size: 0.8125rem;
+}
+
+/* 运算符按钮（= ≥ > ≤ <）是一排 5 个、放在「身高/体重/声音」字段里的小控件，
+   高度不能按 32px 算，否则会把字段撑得很高；这里给一个扁一点但仍好点的大小。
+   （基础样式里 .num-head / .op-group 已允许换行，所以再窄也不会溢出。） */
+.op-chip {
+  width: 1.3125rem;
+  height: 1.75rem;
+  font-size: 0.6875rem;
+}
+.num-field {
+  min-width: 10rem;
+}
+
+/* ---------- 6. 输入框：加高，且字号 ≥16px（避免聚焦时被放大/滚动） ---------- */
+.pet-search-input,
+.search-input,
+.num-input,
+.port-input,
+.picker-value {
+  min-height: 2.25rem;
+  font-size: 16px;
+}
+
+/* ---------- 7. 筛选行：窄屏允许换行，不要挤成一条 ---------- */
+.filter-row,
+.filter-toolbar,
+.pet-filter-bar,
+.filter-chips,
+.season-chips,
+.egg-search-row,
+.fruit-search-row,
+.filter-num-row {
+  flex-wrap: wrap;
+  row-gap: 0.375rem;
+}
+
+/* ---------- 8. 弹窗：窄屏接近全屏，内容可滚动 ---------- */
+.modal-overlay {
+  padding: 0.75rem;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+.modal-content {
+  width: 100%;
+  max-width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+}
+.modal-detail-grid {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- 9. 滚动容器：惯性滚动 + 不带动整页 ---------- */
+.main-scroll,
+.modal-content,
+.card-modal-content {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ---------- 10. 仓库格子：窄屏缩小间距，尽量保持 6 列 ---------- */
+.box-slots {
+  gap: 0.25rem;
+}
+
+/* ---------- 11. 平板 / 横屏：收敛版心，避免内容被拉得过宽 ---------- */
+@media (min-width: 700px) {
+  .container {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+  .modal-content {
+    max-width: 32rem;
+  }
+}
+
+/* ---------- 5c. 右上角菜单按钮 + 菜单面板（js/app-menu.js）----------
+   手机上手指点，触控目标要够大：按钮与「返回」同高（2.375rem），
+   菜单项抬到 2.75rem（≈ 44px，苹果/谷歌都推荐的最小可点尺寸）。
+   面板宽度仍按 `min(19rem, 100vw - 1rem)`，窄屏自动收窄、不会顶出屏幕。 */
+.nav-right .app-menu-btn {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+.header-actions .app-menu-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.app-menu__item {
+  min-height: 2.75rem;
+}

@@ -1,0 +1,158 @@
+{
+  "version": "7df04e076788",
+  "minNativeVersion": 1,
+  "appNativeVersion": 2,
+  "appUpdateUrl": "https://roco.lua.hk/download/",
+  "generatedAt": "2026-10-15T11:57:15.178Z",
+  "baseUrl": "https://roco.lua.hk/",
+  "files": {
+    "about.html": {
+      "size": 12743,
+      "md5": "074619c51d8f565275aa7d350275359c"
+    },
+    "css/android-mobile.css": {
+      "size": 6932,
+      "md5": "86d7721b7de015f757c21d2802e12053"
+    },
+    "css/style.css": {
+      "size": 97287,
+      "md5": "b342ffcd759033d0dd02cd68834ca008"
+    },
+    "data/changelog.js": {
+      "size": 8969,
+      "md5": "367d14848f28e43d9431b549e3766563"
+    },
+    "data/client-config.js": {
+      "size": 165474,
+      "md5": "3450c6c627c6dab33d33ae3cd35596ac"
+    },
+    "data/egg-icons.js": {
+      "size": 2541,
+      "md5": "7c21cd3d1234e6b67a1a905e1bfd7e79"
+    },
+    "data/encyclopedia-fixes.js": {
+      "size": 2006,
+      "md5": "7941efbdd2c4deff4ca01b51683676f1"
+    },
+    "data/encyclopedia-patch.js": {
+      "size": 5589,
+      "md5": "8ba8f62d756c028f88bf69c27c6c8252"
+    },
+    "data/glass-colors.js": {
+      "size": 870,
+      "md5": "562a1c774c3b061f8d241c3f58b9fd38"
+    },
+    "data/grass-trial.js": {
+      "size": 45523,
+      "md5": "48a4eeaaeb61141284bb7d8b3e41b4d2"
+    },
+    "data/gulu-ball-names.js": {
+      "size": 683,
+      "md5": "2f99cdc7642380504873c19bde0cac93"
+    },
+    "data/size-fixes.js": {
+      "size": 4332,
+      "md5": "a1a7f4011b9a1f8727079d4582eff582"
+    },
+    "data/size-weight-patch.js": {
+      "size": 4668,
+      "md5": "d8d6785840b4472b7b3fd0b9de52b0c3"
+    },
+    "data/topic-meta.js": {
+      "size": 5131,
+      "md5": "d1d27163bcee5036d59c30210672eec7"
+    },
+    "data/topic-skill-tasks.js": {
+      "size": 15826,
+      "md5": "f841ccef543d74ec7895ae8232942931"
+    },
+    "data/topic-tasks.js": {
+      "size": 142700,
+      "md5": "2482df8a788293b226636b52c9c8c38d"
+    },
+    "data/yise-sprites.js": {
+      "size": 5040,
+      "md5": "7ef88f28ff1aa87ae7eaa3e2a6bda6a1"
+    },
+    "index.html": {
+      "size": 19674,
+      "md5": "3a81a5a62323684b5c8d5c3555526860"
+    },
+    "js/android-bridge.js": {
+      "size": 27700,
+      "md5": "61737b090b25ef7c6d408d16674026f4"
+    },
+    "js/android-mobile.js": {
+      "size": 1586,
+      "md5": "ba25bdfad3b9700014374513918158a9"
+    },
+    "js/app-menu.js": {
+      "size": 20052,
+      "md5": "9a0c589f25be0bd2e04aa10ef84d12b4"
+    },
+    "js/capture-session.js": {
+      "size": 31447,
+      "md5": "7db75bcbae16e03df1677a50df556986"
+    },
+    "js/data-patch.js": {
+      "size": 94033,
+      "md5": "32d9bacff015116543662ba7e7751448"
+    },
+    "js/engine.js": {
+      "size": 2647093,
+      "md5": "9862e12396903c0427e034059fa4aa0b"
+    },
+    "js/grass-trial.js": {
+      "size": 69711,
+      "md5": "3498fc274401e8603fac966a65240e12"
+    },
+    "js/index-ui.js": {
+      "size": 69145,
+      "md5": "573d3ef61fe88d85164bd2a7266ff0e4"
+    },
+    "js/native-update-notice.js": {
+      "size": 11150,
+      "md5": "046d7476592fead2a7b3a72de1d16736"
+    },
+    "js/result-ui.js": {
+      "size": 168401,
+      "md5": "f6221f3bfbeaf051d45be89a8893286a"
+    },
+    "js/shim.js": {
+      "size": 12265,
+      "md5": "8bf692a72da364623bfa3ea83677cf94"
+    },
+    "result.html": {
+      "size": 5551,
+      "md5": "bdb4f1274a173a044bbe1e8438153351"
+    },
+    "robots.txt": {
+      "size": 509,
+      "md5": "6e304d3d4b47eb50ba9f188fd96fb544"
+    },
+    "sitemap.xml": {
+      "size": 949,
+      "md5": "a2508a9235f45bb04d1b776e21ebb89c"
+    },
+    "static/donate.jpg": {
+      "size": 110523,
+      "md5": "478a568eb603767499df9da5c40898c6"
+    },
+    "static/eggs/egg_129.webp": {
+      "size": 13494,
+      "md5": "759285e3c4187cfe3cb0b8022d2b95f8"
+    },
+    "static/logo.png": {
+      "size": 282643,
+      "md5": "baaa57c2ed142a29b4adc7aa756bfd6b"
+    },
+    "static/xuancai.webp": {
+      "size": 7576,
+      "md5": "11ac00db72250934c4266e7c7b692c52"
+    },
+    "web-bridge.js": {
+      "size": 10930,
+      "md5": "3fa097ae2dcb52cd721fdab71cce0b4e"
+    }
+  }
+}

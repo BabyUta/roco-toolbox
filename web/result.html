@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="N7b6AzapTFXrw0W7e6aQO9">
+<head data-page-node-id="dDWwZuBTNX9Fy2rN2SdCpM">
+  <meta charset="UTF-8" data-page-node-id="IpvBjlN67bsZOVP1GfdbUv" />
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover" data-page-node-id="rEEsVVYsvvLheHfvRjykgA" />
+  <title>数据解析结果 · Re洛克工具箱</title>
+
+  <!-- ===== 搜索引擎 =====
+       ⚠⚠ 这一页是**空壳**：内容全靠浏览器里的本地数据现渲染，爬虫打到的是一张空页面。
+         让它被收录 = 给站点添一页「瘦内容」，反而拉低整站的收录质量。
+         所以这一页是 `noindex,follow` —— 不收录本页，但本页里的链接照常跟。
+       ⚠ 别改成用 robots.txt 去 Disallow 它：那样爬虫**根本读不到**这个 noindex 标签，
+         已经收录的旧快照反而清不掉。两件事选一件，选 meta 这条。
+       ⚠ 也别给它写 canonical 指回首页 —— 那是「这一页是首页的副本」的意思，语义不对。 -->
+  <meta name="description" content="Re洛克工具箱的数据解析结果页：精灵盒子、蛋仓、炫彩色卡、咕噜球、果实、装扮与课题的详细清单，支持按名字搜索、按数值筛选与排序。" />
+  <meta name="keywords" content="Re洛克工具箱,洛克王国世界,数据解析结果,精灵盒子,蛋仓,炫彩色卡,咕噜球,果实,装扮,课题" />
+  <meta name="robots" content="noindex,follow" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Re洛克工具箱" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="数据解析结果 · Re洛克工具箱" />
+  <meta property="og:description" content="《洛克王国：世界》数据的详细清单：精灵盒子、蛋仓、色卡、咕噜球、果实、装扮与课题。" />
+  <meta property="og:url" content="https://roco.lua.hk/result.html" />
+  <meta name="cap-bridge" content="http://127.0.0.1:8765" data-page-node-id="wUkowqUubXvDgeChyABdpK">
+  <link rel="stylesheet" href="./css/style.css?v=2026101501" data-page-node-id="hEIbjx3Xboy10e33IIYCMR" />
+  <!-- 安卓端手机 UI 适配：满足条件时注入 css/android-mobile.css（PC 浏览器下自动静默） -->
+  <script src="./js/android-mobile.js?v=2026101501"></script>
+</head>
+<body class="page-result" data-page-node-id="cmJ2wvQ1j4Z8F3MFbJtgTn">
+  <div id="app" class="container" data-page-node-id="hGwQD2hwRR1yATKiXjmEN3"></div>
+
+  <script src="./web-bridge.js?v=2026101501"></script>
+  <script src="./js/shim.js?v=2026101501"></script>
+  <script src="./js/engine.js?v=2026101501"></script>
+
+  <!-- 数据文件（web/data/，纯数据、按分类一份）—— 改数据只动这里。
+       顺序要求：必须在 engine.js 之后、data-patch.js 之前。 -->
+  <script src="./data/encyclopedia-patch.js?v=2026091403"></script><!-- 图鉴补齐（生成） -->
+  <script src="./data/encyclopedia-fixes.js?v=2026091403"></script><!-- 图鉴字段修正（手工） -->
+  <script src="./data/size-weight-patch.js?v=2026091403"></script><!-- 身高体重（生成） -->
+  <script src="./data/size-fixes.js?v=2026091403"></script><!-- 身高体重补录（手工） -->
+  <script src="./data/gulu-ball-names.js?v=2026101501"></script><!-- 咕噜球名字 -->
+  <script src="./data/glass-colors.js?v=2026091403"></script><!-- 炫彩色卡配色 -->
+  <script src="./data/egg-icons.js?v=2026091503"></script><!-- 蛋图补充（手工）-->
+  <script src="./data/topic-tasks.js?v=2026091403"></script><!-- 课题任务表（生成） -->
+  <script src="./data/topic-skill-tasks.js?v=2026091403"></script><!-- 技能类课题技能表 -->
+  <script src="./data/topic-meta.js?v=2026091403"></script><!-- 课题类别 / 说明 / 奖励 -->
+  <script src="./data/yise-sprites.js?v=2026091503"></script><!-- 异色精灵表（生成）-->
+  <script src="./data/client-config.js?v=2026101501"></script><!-- 客户端配置表补丁（生成，来自解包数据）-->
+  <script src="./data/changelog.js?v=2026101501"></script><!-- 更新记录（菜单「更新记录」读它；版本号也在这儿）-->
+  <script src="./data/grass-trial.js?v=2026101501"></script><!-- 草系徽章 · 精灵足迹基线（生成）-->
+  <script src="./js/grass-trial.js?v=2026101501"></script><!-- 草系徽章 · 实时刷怪解析-->
+<script src="./js/capture-session.js?v=2026101501"></script><!-- 抓包会话共享逻辑（跨页状态 / 停止并保存 JSON） -->
+<!-- ⚠ 安卓桥接**两个页面都要**：结果页也要能「边玩边看」—— 实时推流 + 游戏内悬浮提示，
+     并且在这一页就能点「停止抓包并保存」。它自己不建卡片（没有 #statusCard 就跳过，见 android-bridge.js）。 -->
+<script src="./js/android-bridge.js?v=2026101501"></script>
+<script src="./js/app-menu.js?v=2026101501"></script><!-- 右上角菜单（与首页共用）：导航栏右下那个 ☰，里面放「重载 / 清空数据 / 帮助」 -->
+
+  <!-- 解密映射数据补丁（只含逻辑；数据在 web/data/，须在其之后加载） -->
+  <script src="./js/data-patch.js?v=2026101501"></script>
+  <script src="./js/result-ui.js?v=2026101501"></script>
+    <!-- 统计代码 -->
+  <script async src="https://gao.gs/collect.php?key=3e14628c8ab71e7e597ed4a3aebe3a6c"></script>
+</body>
+</html>
